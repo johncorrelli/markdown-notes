@@ -1,4 +1,4 @@
-import {createElement} from 'react';
+import {createElement, memo} from 'react';
 import ReactMarkdown, {type Components} from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
@@ -78,4 +78,6 @@ const Markdown = ({value, onChange}: Props) => {
   );
 };
 
-export default Markdown;
+// Memoized so a parent re-render with the same value and onChange (e.g. a
+// collapsed preview while typing) skips re-parsing the markdown.
+export default memo(Markdown);
