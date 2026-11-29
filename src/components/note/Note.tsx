@@ -55,7 +55,7 @@ const Note = ({
 
   if (!note) {
     return (
-      <div className="selected-note absolute inset-y-0 right-0 left-64 flex flex-col" />
+      <div className="selected-note absolute inset-y-0 right-0 left-0 flex flex-col lg:left-64" />
     );
   }
 
@@ -78,7 +78,7 @@ const Note = ({
 
   return (
     <div
-      className={`selected-note ${layout} absolute inset-y-0 right-0 left-64 flex flex-col`}
+      className={`selected-note ${layout} absolute inset-y-0 right-0 left-0 flex flex-col lg:left-64`}
     >
       <NoteHeader
         category={note.category}

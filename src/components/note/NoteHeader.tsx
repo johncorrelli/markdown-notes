@@ -81,7 +81,7 @@ const NoteHeader = ({
   };
 
   return (
-    <div className="relative border-b border-divider bg-header py-4 pr-37 pl-7">
+    <div className="relative border-b border-divider bg-header py-4 pr-37 pl-16 lg:pl-7">
       <div>
         <Input
           className="block w-full border-none bg-header py-px text-3xl/normal font-semibold text-text outline-none"

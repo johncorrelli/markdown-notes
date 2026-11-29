@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import ImportNotes from './components/import-notes/ImportNotes';
 import NoteList from './components/notes-list/NotesList';
+import SidebarToggle from './components/notes-list/SidebarToggle';
 import Note from './components/note/Note';
 import Storage from './components/storage/Storage';
 import {getNoteCategories} from './helpers/categories';
@@ -15,10 +16,13 @@ function App() {
   const [allNotes, setAllNotes] = useState<NoteType[]>([]);
   const [noteCategories, setNoteCategories] = useState<string[]>([]);
   const [isImportingNotes, setIsImportingNotes] = useState(false);
+  // The sidebar drawer on screens narrower than lg; wider screens always show it.
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const {route, updateRoute} = useAppRoute();
 
   const onSelectNote = (id: string | null) => {
     updateRoute({isNew: false, noteId: id});
+    setIsSidebarOpen(false);
   };
 
   const onSaveNote = async (note: NoteDraft) => {
@@ -37,6 +41,7 @@ function App() {
 
   const onCreateNote = () => {
     updateRoute({isNew: true, noteId: null});
+    setIsSidebarOpen(false);
   };
 
   const onDeleteNote = async (note: NoteDraft) => {
@@ -51,6 +56,21 @@ function App() {
     setNoteCategories(getNoteCategories(newAllNotes));
     updateRoute({isNew: false, noteId: null});
   };
+
+  useEffect(() => {
+    if (!isSidebarOpen) {
+      return;
+    }
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsSidebarOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [isSidebarOpen]);
 
   useEffect(() => {
     Storage.getAllNotes().then(notes => {
@@ -71,12 +91,29 @@ function App() {
 
   return (
     <div className="App">
+      <SidebarToggle
+        isOpen={isSidebarOpen}
+        onToggle={() => setIsSidebarOpen(!isSidebarOpen)}
+      />
+
+      {isSidebarOpen && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-30 bg-black/50 lg:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+
       <NoteList
         downloadNotesUrl={downloadNotesUrl}
         noteCategories={noteCategories}
+        isOpen={isSidebarOpen}
         notes={allNotes}
         onCreateNote={onCreateNote}
-        onImportNotes={() => setIsImportingNotes(!isImportingNotes)}
+        onImportNotes={() => {
+          setIsImportingNotes(!isImportingNotes);
+          setIsSidebarOpen(false);
+        }}
         onSearchChange={search => updateRoute({search}, {replace: true})}
         onSelectCategory={category => updateRoute({category})}
         onSelectNote={onSelectNote}

@@ -1,4 +1,5 @@
 import type {FuseOptionKey} from 'fuse.js';
+import classNames from 'classnames';
 import CategorySelector from '../category-selector/CategorySelector';
 import NoteCategory from './NoteCategory';
 import {displayNotes} from '../../helpers/display-notes';
@@ -9,6 +10,8 @@ import type {Note} from '../../types';
 
 type Props = {
   downloadNotesUrl: string;
+  /** Whether the drawer is open on screens narrower than lg. */
+  isOpen: boolean;
   noteCategories: Array<string | null>;
   notes: Note[];
   onCreateNote: () => void;
@@ -28,6 +31,7 @@ const searchKeys: FuseOptionKey<Note>[] = [
 
 const NotesList = ({
   downloadNotesUrl,
+  isOpen,
   noteCategories,
   notes,
   onCreateNote,
@@ -49,7 +53,15 @@ const NotesList = ({
   const filteredNoteCategories = getNoteCategories(filteredNotes);
 
   return (
-    <div className="absolute inset-y-0 left-0 flex w-64 flex-col bg-sidebar after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-divider">
+    <div
+      className={classNames(
+        'fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-sidebar transition-all duration-200 after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-divider',
+        // Below lg the sidebar is a drawer, off-screen (and out of the tab
+        // order) until opened.
+        !isOpen && 'max-lg:invisible max-lg:-translate-x-full'
+      )}
+      id="sidebar"
+    >
       <div className="shrink-0">
         <input
           className="block w-full cursor-pointer border-none bg-btn py-4 text-center font-bold text-btn-text hover:bg-btn-hover"

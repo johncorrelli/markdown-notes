@@ -26,11 +26,11 @@ const getLayoutIcon = (layout: Layout) => {
 
 const LayoutToggle = ({options, onChangeLayout, selectedLayout}: Props) => {
   return (
-    <ul className="absolute top-4 right-4 m-0 flex w-20 list-none p-0">
+    <ul className="absolute top-4 right-4 m-0 flex h-8 w-20 list-none p-0">
       {options.map((option, index) => {
         const isSelected = option === selectedLayout;
         const styles = classNames(
-          'flex-1 cursor-pointer py-2 text-center hover:bg-toggle-selected hover:text-toggle-selected-text',
+          'flex flex-1 cursor-pointer items-center justify-center hover:bg-toggle-selected hover:text-toggle-selected-text',
           isSelected
             ? 'bg-toggle-selected text-toggle-selected-text'
             : 'bg-toggle text-toggle-text'

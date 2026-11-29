@@ -48,3 +48,41 @@ it('navigates to /new when clicking Create Note', () => {
   expect(window.location.pathname).toBe('/new');
   expect(screen.getByPlaceholderText('Set Title')).toBeTruthy();
 });
+
+describe('sidebar drawer (below lg)', () => {
+  const getToggle = () => screen.getByRole('button', {name: 'Show notes'});
+  const isOpen = () =>
+    !document.getElementById('sidebar')!.className.includes('max-lg:invisible');
+
+  it('opens from the hamburger and closes on Escape', () => {
+    render(<App />);
+
+    expect(isOpen()).toBe(false);
+    expect(getToggle().getAttribute('aria-expanded')).toBe('false');
+
+    fireEvent.click(getToggle());
+    expect(isOpen()).toBe(true);
+    expect(getToggle().getAttribute('aria-expanded')).toBe('true');
+
+    fireEvent.keyDown(window, {key: 'Escape'});
+    expect(isOpen()).toBe(false);
+  });
+
+  it('closes on a backdrop click', () => {
+    render(<App />);
+
+    fireEvent.click(getToggle());
+    fireEvent.click(document.querySelector('.bg-black\\/50')!);
+
+    expect(isOpen()).toBe(false);
+  });
+
+  it('closes after creating a note', () => {
+    render(<App />);
+
+    fireEvent.click(getToggle());
+    fireEvent.click(screen.getByDisplayValue('Create Note'));
+
+    expect(isOpen()).toBe(false);
+  });
+});
