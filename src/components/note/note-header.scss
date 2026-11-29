@@ -20,12 +20,26 @@ $category-width: calc(100% - 120px);
     width: $category-width;
   }
 
-  .category select {
-    background: $header-background;
-    border: none;
-    color: $text-color;
-    cursor: pointer;
+  .category .category-selector {
     width: $category-width;
+
+    &__trigger {
+      background: $header-background;
+      border-color: transparent;
+      color: $text-color;
+      margin-left: -8px;
+      padding: 3px 8px;
+
+      &:hover {
+        background: $secondary-button-background;
+        border-color: $divider-color;
+      }
+    }
+
+    &--open .category-selector__trigger {
+      background: $secondary-button-background;
+      border-color: $divider-color;
+    }
   }
 
   .category input {
