@@ -1,13 +1,12 @@
-import {useId, useState} from 'react';
+import {useState} from 'react';
 import classNames from 'classnames';
 import {THEMES, type Theme} from '../../constants/themes';
 import {applyTheme, getSavedTheme, saveTheme} from '../../helpers/themes';
 import './theme-picker.scss';
 
-/** One pill per theme. Each pill wraps a radio button, so it works by keyboard. */
+/** One swatch button per theme. Each wraps a radio input for keyboard support. */
 const ThemePicker = () => {
   const [theme, setTheme] = useState(getSavedTheme);
-  const id = useId();
 
   const pickTheme = (nextTheme: Theme) => {
     setTheme(nextTheme);
@@ -16,29 +15,26 @@ const ThemePicker = () => {
   };
 
   return (
-    <div
-      aria-labelledby={`${id}-label`}
-      className="theme-picker"
-      role="radiogroup"
-    >
-      <span className="theme-picker__label" id={`${id}-label`}>
-        Theme
-      </span>
+    <div aria-label="Theme" className="theme-picker" role="radiogroup">
       {THEMES.map(({id: themeId, name}) => (
         <label
-          className={classNames('theme-picker__pill', {
-            'theme-picker__pill--selected': themeId === theme,
+          className={classNames('theme-picker__option', {
+            'theme-picker__option--selected': themeId === theme,
           })}
           key={themeId}
         >
           <input
             checked={themeId === theme}
-            name={`${id}-theme`}
+            name="theme"
             onChange={() => pickTheme(themeId)}
             type="radio"
             value={themeId}
           />
-          {name}
+          <span
+            aria-hidden="true"
+            className={`theme-picker__swatch theme-picker__swatch--${themeId}`}
+          />
+          <span>{name}</span>
         </label>
       ))}
     </div>

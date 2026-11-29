@@ -1,23 +1,27 @@
+@use 'sass:map';
 @use 'sass:math';
+@use '../../styles/themes';
 @use '../../styles/variables' as *;
 
-// The selected pill looks like the primary button; the others are outlined in
-// the secondary button color and fill with it on hover. Each theme styles them
-// through its button and text colors.
+// Each option shows a two-tone swatch from the theme's own sidebar and accent
+// colors, inside a compact button matching the rest of the sidebar controls.
 .theme-picker {
-  align-items: center;
   display: flex;
-  flex-wrap: wrap;
   gap: math.div($padding, 2);
   margin: 0 $padding $padding;
 
-  &__pill {
+  &__option {
+    align-items: center;
     border: 1px solid $secondary-button-background;
-    border-radius: 999px;
+    border-radius: 3px;
     color: $text-color;
     cursor: pointer;
+    display: inline-flex;
+    flex: 1;
     font-size: 0.85em;
-    padding: 2px 10px;
+    gap: 6px;
+    justify-content: center;
+    padding: 4px 8px;
     position: relative;
 
     &:hover {
@@ -30,7 +34,7 @@
       outline-offset: 2px;
     }
 
-    // The radio button itself is hidden; the pill shows its state.
+    // The radio button itself is hidden; the button shows its state.
     input {
       height: 1px;
       margin: 0;
@@ -41,10 +45,28 @@
     }
   }
 
-  &__pill--selected,
-  &__pill--selected:hover {
+  &__option--selected,
+  &__option--selected:hover {
     background: $button-background;
     border-color: $button-background;
     color: $button-text-color;
+  }
+
+  &__swatch {
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 2px;
+    flex-shrink: 0;
+    height: 12px;
+    width: 12px;
+  }
+}
+
+@each $id, $theme in themes.$themes {
+  .theme-picker__swatch--#{$id} {
+    background: linear-gradient(
+      135deg,
+      map.get($theme, 'sidebar-background') 50%,
+      map.get($theme, 'button-background') 50%
+    );
   }
 }
