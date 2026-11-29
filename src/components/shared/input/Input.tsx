@@ -2,6 +2,7 @@ import {useRef, type KeyboardEvent, type RefObject} from 'react';
 import {handleKeyDown} from '../../../helpers/keyboard-events/keyboard-events';
 
 type Props = {
+  className?: string;
   keyListeners: string[];
   name: string;
   onChange: (value: string) => void;
@@ -17,6 +18,7 @@ type Props = {
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
 const Input = ({
+  className,
   keyListeners,
   name,
   onChange,
@@ -56,6 +58,7 @@ const Input = ({
   };
 
   const fieldProps = {
+    className,
     name,
     onBlur: (e: {target: Field}) => onSave(e.target.value),
     onChange: (e: {target: Field}) => onChange(e.target.value),

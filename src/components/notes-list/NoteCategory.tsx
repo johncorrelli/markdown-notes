@@ -20,7 +20,9 @@ const NoteCategory = ({
 
   return (
     <>
-      <span className="note-category-heading">{category}</span>
+      <span className="block bg-category-heading px-4 py-2 text-xs italic text-category-heading-text">
+        {category}
+      </span>
       {notes.map(note => {
         return (
           <NotePreview

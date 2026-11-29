@@ -1,0 +1,152 @@
+/*
+ * Theme colors and fonts as CSS custom properties, exposed to Tailwind in
+ * app.css. Every theme block must set the same properties (a test checks), and
+ * the ids must match THEMES in src/constants/themes.ts.
+ */
+
+/*
+ * Code highlighting uses highlight.js's GitHub colors in every theme. A theme
+ * can override any of these in its own block.
+ */
+:root {
+  --syntax-text-color: #24292e;
+  --syntax-keyword-color: #d73a49;
+  --syntax-title-color: #6f42c1;
+  --syntax-constant-color: #005cc5;
+  --syntax-string-color: #032f62;
+  --syntax-built-in-color: #e36209;
+  --syntax-comment-color: #6a737d;
+  --syntax-tag-color: #22863a;
+  --syntax-bullet-color: #735c0f;
+  --syntax-addition-color: #22863a;
+  --syntax-addition-background: #f0fff4;
+  --syntax-deletion-color: #b31d28;
+  --syntax-deletion-background: #ffeef0;
+}
+
+/* The default theme also applies to :root, so the app is styled before a
+   theme is picked. */
+:root,
+:root[data-theme='new-well'] {
+  --font-family: 'DM Mono', monospace;
+  --code-font-family: 'DM Mono', monospace;
+
+  --text-color: #f7f5f2;
+  --scrollbar-track-color: #ececec;
+  --scrollbar-thumb-color: #dadada;
+  --divider-color: #22342c;
+
+  --button-background: #3f6152;
+  --button-hover-background: #355145;
+  --button-text-color: #fbfaf8;
+  --secondary-button-background: #22342c;
+  --secondary-button-hover-background: #2b4238;
+  --secondary-button-text-color: #f7f5f2;
+  --secondary-button-icon-color: #f7f5f2;
+  --delete-color: #e0937b;
+  --delete-hover-text-color: #121b17;
+
+  --sidebar-background: #121b17;
+  --sidebar-scrollbar-track-color: #0f0f0f;
+  --sidebar-scrollbar-thumb-color: #000000;
+  --category-heading-background: #0e1512;
+  --category-heading-text-color: #9bada5;
+  --note-stripe-background: #16211c;
+  --selected-note-background: #2b4238;
+  --selected-note-text-color: #fbfaf8;
+
+  --header-background: #121b17;
+  --toggle-background: #22342c;
+  --toggle-text-color: #e9e6e1;
+  --toggle-selected-background: #3f6152;
+  --toggle-selected-text-color: #fbfaf8;
+
+  --editor-background: #1c2b24;
+  --editor-scrollbar-track-color: #1c1c1c;
+  --editor-scrollbar-thumb-color: #0a0a0a;
+  --preview-background: #f8f6f0;
+
+  --checkbox-background: #ffffff;
+  --checkbox-border-color: #3f6152;
+  --checkbox-check-color: #3f6152;
+
+  --import-instructions-background: #3f6152;
+  --import-instructions-text-color: #fbfaf8;
+
+  --markdown-text-color: #23211e;
+  --markdown-muted-text-color: #837e77;
+  --markdown-link-color: #3f6152;
+  --markdown-border-color: #d7d3cd;
+  --markdown-muted-border-color: #e9e6e1;
+  --markdown-code-background: rgb(48 46 42 / 8%);
+  --markdown-code-block-background: #f0eee8;
+  --markdown-table-row-background: #ffffff;
+  --markdown-table-alt-row-background: #f0eee8;
+}
+
+:root[data-theme='nord'] {
+  --font-family: 'fira-mono', monospace;
+  --code-font-family: 'fira-mono', monospace;
+
+  --text-color: #eceff4;
+  --scrollbar-track-color: #e8e8e8;
+  --scrollbar-thumb-color: #d6d6d6;
+  --divider-color: transparent;
+
+  --button-background: #5e81ac;
+  --button-hover-background: #4b678a;
+  --button-text-color: #eceff4;
+  --secondary-button-background: #4c566a;
+  --secondary-button-hover-background: #616e88;
+  --secondary-button-text-color: #eceff4;
+  --secondary-button-icon-color: #ffffff;
+  --delete-color: #bf616a;
+  --delete-hover-text-color: #ffffff;
+
+  --sidebar-background: #2e3440;
+  --sidebar-scrollbar-track-color: #2f2f2f;
+  --sidebar-scrollbar-thumb-color: #1d1d1d;
+  --category-heading-background: #2a2f3a;
+  --category-heading-text-color: #eceff4;
+  --note-stripe-background: #323946;
+  --selected-note-background: #d8dee9;
+  --selected-note-text-color: #2e3440;
+
+  --header-background: #2e3440;
+  --toggle-background: #81a1c1;
+  --toggle-text-color: #eceff4;
+  --toggle-selected-background: #5e81ac;
+  --toggle-selected-text-color: #eceff4;
+
+  --editor-background: #3b4252;
+  --editor-scrollbar-track-color: #3f3f3f;
+  --editor-scrollbar-thumb-color: #2d2d2d;
+  --preview-background: #eceff4;
+
+  --checkbox-background: #ffffff;
+  --checkbox-border-color: #5e81ac;
+  --checkbox-check-color: #5e81ac;
+
+  --import-instructions-background: #5e81ac;
+  --import-instructions-text-color: #eceff4;
+
+  --markdown-text-color: #1f2328;
+  --markdown-muted-text-color: #59636e;
+  --markdown-link-color: #0969da;
+  --markdown-border-color: #d1d9e0;
+  --markdown-muted-border-color: rgb(209 217 224 / 70%);
+  --markdown-code-background: rgb(129 139 152 / 12%);
+  --markdown-code-block-background: #f6f8fa;
+  --markdown-table-row-background: #ffffff;
+  --markdown-table-alt-row-background: #f6f8fa;
+}
+
+/* Two-tone swatches for the theme picker: each theme's sidebar and button
+   colors. */
+.theme-picker__swatch--new-well {
+  background: linear-gradient(135deg, #121b17 50%, #3f6152 50%);
+}
+
+.theme-picker__swatch--nord {
+  background: linear-gradient(135deg, #2e3440 50%, #5e81ac 50%);
+}

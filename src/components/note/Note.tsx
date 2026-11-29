@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import classNames from 'classnames';
 import Input from '../shared/input/Input';
 import NoteHeader from './NoteHeader';
 import {
@@ -10,9 +11,6 @@ import {
 import Markdown from '../shared/markdown/Markdown';
 import {useSplitScrollSync} from './useSplitScrollSync';
 import type {NoteDraft} from '../../types';
-
-import './note.scss';
-import 'github-markdown-css/github-markdown-light.css';
 
 type Props = {
   layout: Layout;
@@ -56,7 +54,9 @@ const Note = ({
   });
 
   if (!note) {
-    return <div className="selected-note" />;
+    return (
+      <div className="selected-note absolute inset-y-0 right-0 left-64 flex flex-col" />
+    );
   }
 
   const onDeleteNote = () => {
@@ -77,7 +77,9 @@ const Note = ({
   };
 
   return (
-    <div className={`selected-note ${layout}`}>
+    <div
+      className={`selected-note ${layout} absolute inset-y-0 right-0 left-64 flex flex-col`}
+    >
       <NoteHeader
         category={note.category}
         layout={layout}
@@ -88,10 +90,11 @@ const Note = ({
         title={note.title}
       />
 
-      <div className="note-details">
+      <div className="flex flex-1 flex-row items-stretch justify-evenly overflow-hidden">
         {showEdit && (
-          <div className="edit-note">
+          <div className="flex flex-1 flex-col overflow-auto bg-editor p-0">
             <Input
+              className="scrollbar-editor m-0 h-full w-full resize-none border-none bg-editor p-7 font-mono text-text focus:outline-none"
               keyListeners={[
                 'enter',
                 'meta+b',
@@ -113,8 +116,17 @@ const Note = ({
         )}
 
         {showMarkdown && (
-          <div className="view-note" onScroll={onPreviewScroll} ref={previewRef}>
-            <Markdown value={value} onChange={onSaveNote} />
+          <div
+            className={classNames(
+              'scrollbar-default flex-1 overflow-auto bg-preview',
+              showEdit && 'border-l border-divider'
+            )}
+            onScroll={onPreviewScroll}
+            ref={previewRef}
+          >
+            <div className="p-7">
+              <Markdown value={value} onChange={onSaveNote} />
+            </div>
           </div>
         )}
       </div>

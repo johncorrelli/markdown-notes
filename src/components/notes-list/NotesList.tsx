@@ -6,7 +6,6 @@ import {getNoteCategories, getNotesByCategory} from '../../helpers/categories';
 import DropboxBackup from '../dropbox-backup/DropboxBackup';
 import ThemePicker from '../theme-picker/ThemePicker';
 import type {Note} from '../../types';
-import './notes-list.scss';
 
 type Props = {
   downloadNotesUrl: string;
@@ -50,32 +49,35 @@ const NotesList = ({
   const filteredNoteCategories = getNoteCategories(filteredNotes);
 
   return (
-    <div className="notes-list">
-      <div className="header">
+    <div className="absolute inset-y-0 left-0 flex w-64 flex-col bg-sidebar after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-divider">
+      <div className="shrink-0">
         <input
-          className="create-note"
+          className="block w-full cursor-pointer border-none bg-btn py-4 text-center font-bold text-btn-text hover:bg-btn-hover"
           onClick={onCreateNote}
           type="button"
           value="Create Note"
         />
 
-        <CategorySelector
-          blankOption="All Categories"
-          categories={noteCategories}
-          onChange={selected => onSelectCategory(selected)}
-          value={selectedCategory}
-        />
+        <div className="flex flex-col gap-4 p-4">
+          <CategorySelector
+            blankOption="All Categories"
+            categories={noteCategories}
+            onChange={selected => onSelectCategory(selected)}
+            value={selectedCategory}
+            variant="sidebar"
+          />
 
-        <input
-          className="search"
-          name="searchString"
-          onChange={e => onSearchChange(e.target.value)}
-          placeholder="Enter search..."
-          value={searchString}
-        />
+          <input
+            className="block w-full border-none bg-white px-2 py-1 text-neutral-800 outline-none placeholder:text-neutral-500"
+            name="searchString"
+            onChange={e => onSearchChange(e.target.value)}
+            placeholder="Enter search..."
+            value={searchString}
+          />
+        </div>
       </div>
 
-      <div className="scrollable-content">
+      <div className="scrollbar-sidebar min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         {filteredNoteCategories.map((category, index) => {
           return (
             <NoteCategory
@@ -89,13 +91,13 @@ const NotesList = ({
         })}
       </div>
 
-      <div className="footer">
+      <div className="shrink-0 pt-4 pb-2 text-center">
         <ThemePicker />
         <button className="secondary-button" onClick={onImportNotes}>
           Import
         </button>
         <a
-          className="secondary-button"
+          className="secondary-button inline-block"
           download="markdown-notes.json"
           href={downloadNotesUrl}
         >

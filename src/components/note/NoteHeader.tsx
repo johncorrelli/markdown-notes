@@ -5,7 +5,6 @@ import CategorySelector from '../category-selector/CategorySelector';
 import {LAYOUTS, type Layout} from '../../constants/layout';
 import {EMPTY_CATEGORY_NAME} from '../../constants/categories';
 import type {NoteDraft} from '../../types';
-import './note-header.scss';
 
 type Props = {
   category: string | null | undefined;
@@ -82,9 +81,10 @@ const NoteHeader = ({
   };
 
   return (
-    <div className="note-header">
-      <div className="title">
+    <div className="relative border-b border-divider bg-header py-4 pr-37 pl-7">
+      <div>
         <Input
+          className="block w-full border-none bg-header py-px text-3xl/normal font-semibold text-text outline-none"
           keyListeners={['enter', 'meta+s']}
           name="value"
           onChange={value => setNoteTitle(value)}
@@ -93,16 +93,18 @@ const NoteHeader = ({
           value={noteTitle}
         />
       </div>
-      <div className="category">
+      <div>
         {!isAddingNewCategory && hasNoteCategories ? (
           <CategorySelector
             blankOption="- add new category -"
             categories={noteCategories}
             onChange={nextCategory => onSaveCategory(nextCategory)}
             value={noteCategory}
+            variant="header"
           />
         ) : (
           <Input
+            className="block w-full border-none bg-header py-px font-light italic text-text outline-none"
             keyListeners={['enter', 'meta+s']}
             name="value"
             onChange={value => setNewCategory(value)}
@@ -114,7 +116,7 @@ const NoteHeader = ({
       </div>
 
       <button
-        className="delete-note"
+        className="absolute right-4 bottom-4 w-20 cursor-pointer border border-dashed border-danger bg-transparent px-1 py-px text-danger opacity-70 hover:border-solid hover:bg-danger hover:text-danger-hover-text"
         onClick={() => onDeleteWithConfirmation()}
       >
         Delete

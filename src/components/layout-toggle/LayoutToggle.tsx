@@ -5,7 +5,6 @@ import {
   LAYOUT_SPLIT,
   type Layout,
 } from '../../constants/layout';
-import './layout-toggle.scss';
 
 type Props = {
   options: readonly Layout[];
@@ -27,12 +26,15 @@ const getLayoutIcon = (layout: Layout) => {
 
 const LayoutToggle = ({options, onChangeLayout, selectedLayout}: Props) => {
   return (
-    <ul className="layout-toggle">
+    <ul className="absolute top-4 right-4 m-0 flex w-20 list-none p-0">
       {options.map((option, index) => {
-        const styles = classNames({
-          option,
-          selected: option === selectedLayout,
-        });
+        const isSelected = option === selectedLayout;
+        const styles = classNames(
+          'flex-1 cursor-pointer py-2 text-center hover:bg-toggle-selected hover:text-toggle-selected-text',
+          isSelected
+            ? 'bg-toggle-selected text-toggle-selected-text'
+            : 'bg-toggle text-toggle-text'
+        );
 
         return (
           <li

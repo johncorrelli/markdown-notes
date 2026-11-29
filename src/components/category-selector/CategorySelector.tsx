@@ -1,12 +1,12 @@
 import {useEffect, useId, useRef, useState, type KeyboardEvent} from 'react';
 import classNames from 'classnames';
-import './category-selector.scss';
 
 type Props = {
   blankOption?: string;
   categories: Array<string | null>;
   onChange: (selectedCategory: string | null) => void;
   value?: string | null;
+  variant?: 'sidebar' | 'header';
 };
 
 type Option = {
@@ -19,6 +19,7 @@ const CategorySelector = ({
   categories,
   onChange,
   value,
+  variant = 'sidebar',
 }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
@@ -136,13 +137,7 @@ const CategorySelector = ({
   };
 
   return (
-    <div
-      className={classNames('category-selector', {
-        'category-selector--open': isOpen,
-      })}
-      onKeyDown={handleKeyDown}
-      ref={rootRef}
-    >
+    <div className="relative" onKeyDown={handleKeyDown} ref={rootRef}>
       <button
         aria-activedescendant={
           isOpen && highlightedIndex >= 0
@@ -152,15 +147,28 @@ const CategorySelector = ({
         aria-controls={listboxId}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        className="category-selector__trigger"
+        className={classNames(
+          'flex w-full cursor-pointer items-center justify-between gap-2 rounded-sm border text-left focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-btn',
+          variant === 'header'
+            ? classNames(
+                '-ml-2 px-2 py-1 text-text hover:border-divider hover:bg-secondary-btn',
+                isOpen
+                  ? 'border-divider bg-secondary-btn'
+                  : 'border-transparent bg-header'
+              )
+            : 'border-divider bg-secondary-btn px-2 py-2 text-secondary-btn-text hover:bg-secondary-btn-hover'
+        )}
         onClick={() => (isOpen ? setIsOpen(false) : openMenu())}
         ref={triggerRef}
         type="button"
       >
-        <span className="category-selector__value">{selectedLabel}</span>
+        <span className="truncate">{selectedLabel}</span>
         <svg
           aria-hidden="true"
-          className="category-selector__chevron"
+          className={classNames(
+            'shrink-0 transition-transform duration-150',
+            isOpen && 'rotate-180'
+          )}
           height="6"
           viewBox="0 0 10 6"
           width="10"
@@ -178,27 +186,35 @@ const CategorySelector = ({
 
       {isOpen && (
         <ul
-          className="category-selector__menu"
+          className="scrollbar-editor absolute inset-x-0 top-full z-20 mt-1 max-h-60 list-none overflow-y-auto rounded-sm border border-secondary-btn bg-editor py-1 shadow-lg shadow-black/35"
           id={listboxId}
           role="listbox"
         >
-          {options.map((option, index) => (
-            <li
-              aria-selected={option.value === currentValue}
-              className={classNames('category-selector__option', {
-                'category-selector__option--active': index === highlightedIndex,
-                'category-selector__option--selected':
-                  option.value === currentValue,
-              })}
-              id={`${listboxId}-option-${index}`}
-              key={`${option.value}-${index}`}
-              onClick={() => selectOption(option.value)}
-              onMouseEnter={() => setHighlightedIndex(index)}
-              role="option"
-            >
-              {option.label}
-            </li>
-          ))}
+          {options.map((option, index) => {
+            const isSelected = option.value === currentValue;
+            const isActive = index === highlightedIndex;
+
+            return (
+              <li
+                aria-selected={isSelected}
+                className={classNames(
+                  'cursor-pointer truncate px-2 py-2',
+                  isSelected
+                    ? 'bg-btn text-btn-text'
+                    : isActive
+                      ? 'bg-secondary-btn text-secondary-btn-text'
+                      : 'text-text'
+                )}
+                id={`${listboxId}-option-${index}`}
+                key={`${option.value}-${index}`}
+                onClick={() => selectOption(option.value)}
+                onMouseEnter={() => setHighlightedIndex(index)}
+                role="option"
+              >
+                {option.label}
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

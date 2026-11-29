@@ -7,7 +7,7 @@ import {getNoteCategories} from './helpers/categories';
 import {useAppRoute} from './helpers/routing';
 import type {Note as NoteType, NoteDraft} from './types';
 
-import './styles/app.scss';
+import './styles/app.css';
 
 const EMPTY_NOTE_DRAFT: NoteDraft = {};
 
