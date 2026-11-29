@@ -26,10 +26,10 @@ Sass map of settings (`text-color`, `sidebar-background`, `code-font-family`,
 variables in `src/styles/variables.scss`. The picker at the bottom of the
 sidebar switches themes and remembers the choice in the browser's localStorage.
 
-| Theme     | Look                                                                                   |
-| --------- | -------------------------------------------------------------------------------------- |
-| Nord      | The original dark look, on the [Nord](https://www.nordtheme.com) palette. The default. |
-| TeamGantt | Dark moss greens from the TeamGantt app's dark mode, with a Sandstone preview.         |
+| Theme    | Look                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------- |
+| New Well | Dark moss greens from the TeamGantt app's dark mode, with a Sandstone preview. The default. |
+| Nord     | The original dark look, on the [Nord](https://www.nordtheme.com) palette.                   |
 
 Code highlighting uses GitHub's colors in every theme. Those live once in
 `src/styles/themes/_github.scss`, along with GitHub's markdown colors, and the
@@ -42,7 +42,7 @@ To add a theme:
 2. Register it in `$themes` in `src/styles/themes/_index.scss` and in `THEMES`
    in `src/constants/themes.ts`. A test checks that the two lists match.
 3. If it uses web fonts, load them, the way `index.html` loads Fira Mono from
-   Typekit.
+   Typekit and DM Mono from Google Fonts.
 
 ## Scripts
 

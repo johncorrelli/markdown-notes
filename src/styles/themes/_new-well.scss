@@ -3,7 +3,7 @@
 @use '../webkit-scrollbar-styles' as scrollbar;
 @use 'github';
 
-// TeamGantt: a dark theme in TeamGantt's moss greens, from the dark-mode
+// New Well: a dark theme in TeamGantt's moss greens, from the dark-mode
 // ("theme-dark") design tokens in app.teamgantt.com's stylesheet. Like Nord,
 // the preview stays light so rendered notes read like a page; it uses the
 // Sandstone background from www.teamgantt.com. Every theme sets the same keys;
@@ -34,9 +34,9 @@ $sandstone-shade: color.mix($neutral-200, $sandstone, 50%);
 
 $theme: map.merge(
   (
-    // Fonts. Web fonts also need loading, like the Typekit stylesheet in index.html.
-    'font-family': ('fira-mono', monospace),
-    'code-font-family': ('fira-mono', monospace),
+    // Fonts. Web fonts also need loading, like the stylesheets in index.html.
+    'font-family': ('DM Mono', monospace),
+    'code-font-family': ('DM Mono', monospace),
 
     // Page
     'text-color': $neutral-100,
