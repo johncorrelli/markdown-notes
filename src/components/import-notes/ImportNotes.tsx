@@ -100,7 +100,7 @@ const ImportNotes = ({onNotImportingNotes, onSaveNote}: Props) => {
 
   return (
     <div
-      className="fixed inset-0 z-30 bg-black/50"
+      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
       // mousedown, not click: a text selection dragged out of the textarea
       // ends with a click on the backdrop.
       onMouseDown={e => {
