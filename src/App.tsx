@@ -4,53 +4,39 @@ import NoteList from './components/notes-list/NotesList';
 import Note from './components/note/Note';
 import Storage from './components/storage/Storage';
 import {getNoteCategories} from './helpers/categories';
+import {useAppRoute} from './helpers/routing';
 import type {Note as NoteType, NoteDraft} from './types';
 
 import './styles/app.scss';
 
+const EMPTY_NOTE_DRAFT: NoteDraft = {};
+
 function App() {
   const [allNotes, setAllNotes] = useState<NoteType[]>([]);
   const [noteCategories, setNoteCategories] = useState<string[]>([]);
-  const [selectedNote, setSelectedNote] = useState<
-    NoteDraft | null | undefined
-  >(null);
   const [isImportingNotes, setIsImportingNotes] = useState(false);
+  const {route, updateRoute} = useAppRoute();
 
-  const getNotes = async () => {
-    return await Storage.getAllNotes();
-  };
-
-  const getNote = async (id: string | null) => {
-    const allNotes = await getNotes();
-
-    const note = allNotes.filter(note => {
-      return note.id === id;
-    });
-
-    return note[0];
-  };
-
-  const onSelectNote = async (id: string | null) => {
-    const selectedNote = await getNote(id);
-
-    setSelectedNote(selectedNote);
+  const onSelectNote = (id: string | null) => {
+    updateRoute({isNew: false, noteId: id});
   };
 
   const onSaveNote = async (note: NoteDraft) => {
     const savedNote = await Storage.saveNote(note);
-    const allNotes = await getNotes();
+    const notes = await Storage.getAllNotes();
 
-    setAllNotes(allNotes);
-    setNoteCategories(getNoteCategories(allNotes));
-    setSelectedNote(note);
+    setAllNotes(notes);
+    setNoteCategories(getNoteCategories(notes));
+
+    if (route.isNew && savedNote.id) {
+      updateRoute({isNew: false, noteId: savedNote.id}, {replace: true});
+    }
 
     return savedNote;
   };
 
-  const onCreateNote = async () => {
-    const note = await onSaveNote({});
-
-    onSelectNote(note.id);
+  const onCreateNote = () => {
+    updateRoute({isNew: true, noteId: null});
   };
 
   const onDeleteNote = async (note: NoteDraft) => {
@@ -59,18 +45,25 @@ function App() {
     if (id) {
       await Storage.deleteNote(id);
     }
-    const newAllNotes = await getNotes();
+    const newAllNotes = await Storage.getAllNotes();
 
-    onSelectNote(null);
     setAllNotes(newAllNotes);
+    setNoteCategories(getNoteCategories(newAllNotes));
+    updateRoute({isNew: false, noteId: null});
   };
 
   useEffect(() => {
-    Storage.getAllNotes().then(allNotes => {
-      setAllNotes(allNotes);
-      setNoteCategories(getNoteCategories(allNotes));
+    Storage.getAllNotes().then(notes => {
+      setAllNotes(notes);
+      setNoteCategories(getNoteCategories(notes));
     });
   }, []);
+
+  const selectedNote: NoteDraft | null | undefined = route.isNew
+    ? EMPTY_NOTE_DRAFT
+    : route.noteId
+      ? allNotes.find(note => note.id === route.noteId) ?? null
+      : null;
 
   const downloadNotesUrl =
     'data:text/json;charset=utf-8,' +
@@ -82,17 +75,23 @@ function App() {
         downloadNotesUrl={downloadNotesUrl}
         noteCategories={noteCategories}
         notes={allNotes}
-        onSelectNote={onSelectNote}
         onCreateNote={onCreateNote}
         onImportNotes={() => setIsImportingNotes(!isImportingNotes)}
-        selectedNoteId={selectedNote && selectedNote.id}
+        onSearchChange={search => updateRoute({search}, {replace: true})}
+        onSelectCategory={category => updateRoute({category})}
+        onSelectNote={onSelectNote}
+        searchString={route.search}
+        selectedCategory={route.category}
+        selectedNoteId={selectedNote?.id}
       />
 
       <Note
+        layout={route.view}
         note={selectedNote}
         noteCategories={noteCategories}
         onDelete={onDeleteNote}
         onSave={onSaveNote}
+        onSetLayout={view => updateRoute({view})}
       />
 
       {isImportingNotes && (

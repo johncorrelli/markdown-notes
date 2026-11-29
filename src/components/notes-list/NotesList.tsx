@@ -1,4 +1,3 @@
-import {useState} from 'react';
 import type {FuseOptionKey} from 'fuse.js';
 import CategorySelector from '../category-selector/CategorySelector';
 import NoteCategory from './NoteCategory';
@@ -13,9 +12,13 @@ type Props = {
   downloadNotesUrl: string;
   noteCategories: Array<string | null>;
   notes: Note[];
-  onSelectNote: (id: string) => void;
   onCreateNote: () => void;
   onImportNotes: () => void;
+  onSearchChange: (search: string) => void;
+  onSelectCategory: (category: string | null) => void;
+  onSelectNote: (id: string) => void;
+  searchString: string;
+  selectedCategory: string | null;
   selectedNoteId: string | null | undefined;
 };
 
@@ -28,14 +31,15 @@ const NotesList = ({
   downloadNotesUrl,
   noteCategories,
   notes,
-  onSelectNote,
   onCreateNote,
   onImportNotes,
+  onSearchChange,
+  onSelectCategory,
+  onSelectNote,
+  searchString,
+  selectedCategory,
   selectedNoteId,
 }: Props) => {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [searchString, setSearchString] = useState('');
-
   const filteredNotes = displayNotes(
     notes,
     selectedCategory,
@@ -58,14 +62,14 @@ const NotesList = ({
         <CategorySelector
           blankOption="All Categories"
           categories={noteCategories}
-          onChange={selected => setSelectedCategory(selected)}
+          onChange={selected => onSelectCategory(selected)}
           value={selectedCategory}
         />
 
         <input
           className="search"
           name="searchString"
-          onChange={e => setSearchString(e.target.value)}
+          onChange={e => onSearchChange(e.target.value)}
           placeholder="Enter search..."
           value={searchString}
         />
