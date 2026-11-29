@@ -8,22 +8,31 @@ import {
   type Layout,
 } from '../../constants/layout';
 import Markdown from '../shared/markdown/Markdown';
+import {useSplitScrollSync} from './useSplitScrollSync';
 import type {NoteDraft} from '../../types';
 
 import './note.scss';
 import 'github-markdown-css/github-markdown-light.css';
 
 type Props = {
+  layout: Layout;
   note: NoteDraft | null | undefined;
   noteCategories: Array<string | null>;
   onDelete: (note: NoteDraft) => void;
   onSave: (note: NoteDraft) => void;
+  onSetLayout: (layout: Layout) => void;
 };
 
-const Note = ({note, noteCategories, onDelete, onSave}: Props) => {
+const Note = ({
+  layout,
+  note,
+  noteCategories,
+  onDelete,
+  onSave,
+  onSetLayout,
+}: Props) => {
   const noteValue = note && note.value;
   const [value, setValue] = useState(noteValue || '');
-  const [layout, setLayout] = useState<Layout>(LAYOUT_SPLIT);
 
   // Reset the editor when a different note (or a saved value) comes in.
   // This is the "adjust state while rendering" pattern rather than an effect.
@@ -32,6 +41,19 @@ const Note = ({note, noteCategories, onDelete, onSave}: Props) => {
     setPrevNoteValue(noteValue);
     setValue(noteValue || '');
   }
+
+  const showEdit = layout === LAYOUT_EDIT || layout === LAYOUT_SPLIT;
+  const showMarkdown = layout === LAYOUT_MARKDOWN || layout === LAYOUT_SPLIT;
+  const {
+    editorRef,
+    onCursorChange,
+    onEditorScroll,
+    onPreviewScroll,
+    previewRef,
+  } = useSplitScrollSync({
+    enabled: layout === LAYOUT_SPLIT && Boolean(note),
+    value,
+  });
 
   if (!note) {
     return <div className="selected-note" />;
@@ -54,9 +76,6 @@ const Note = ({note, noteCategories, onDelete, onSave}: Props) => {
     onUpdateNote({value: nextValue});
   };
 
-  const showEdit = layout === LAYOUT_EDIT || layout === LAYOUT_SPLIT;
-  const showMarkdown = layout === LAYOUT_MARKDOWN || layout === LAYOUT_SPLIT;
-
   return (
     <div className={`selected-note ${layout}`}>
       <NoteHeader
@@ -65,7 +84,7 @@ const Note = ({note, noteCategories, onDelete, onSave}: Props) => {
         noteCategories={noteCategories}
         onDelete={onDeleteNote}
         onUpdateNote={onUpdateNote}
-        onSetLayout={nextLayout => setLayout(nextLayout)}
+        onSetLayout={onSetLayout}
         title={note.title}
       />
 
@@ -83,15 +102,18 @@ const Note = ({note, noteCategories, onDelete, onSave}: Props) => {
               ]}
               name="value"
               onChange={value => setValue(value)}
+              onCursorChange={onCursorChange}
               onSave={value => onSaveNote(value)}
+              onScroll={onEditorScroll}
               tagName="textarea"
+              textareaRef={editorRef}
               value={value}
             />
           </div>
         )}
 
         {showMarkdown && (
-          <div className="view-note">
+          <div className="view-note" onScroll={onPreviewScroll} ref={previewRef}>
             <Markdown value={value} onChange={onSaveNote} />
           </div>
         )}

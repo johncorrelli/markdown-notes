@@ -1,3 +1,4 @@
+import {createElement} from 'react';
 import ReactMarkdown, {type Components} from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
@@ -12,12 +13,39 @@ type Props = {
 
 const remarkPlugins = [remarkGfm, remarkBreaks];
 
+const SOURCE_LINE_TAGS = [
+  'blockquote',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'hr',
+  'ol',
+  'p',
+  'table',
+  'ul',
+] as const;
+
+const sourceLineComponents: Components = Object.fromEntries(
+  SOURCE_LINE_TAGS.map(tag => [
+    tag,
+    ({node, ...props}: {node?: {position?: {start?: {line?: number}}}}) =>
+      createElement(tag, {
+        ...props,
+        'data-source-line': node?.position?.start?.line,
+      }),
+  ])
+);
+
 const Markdown = ({value, onChange}: Props) => {
   const onChangeCheckbox = (line: number, checked: boolean) => {
     onChange?.(updateCheckbox(value, line, checked));
   };
 
   const components: Components = {
+    ...sourceLineComponents,
     a: ({node, ...props}) => (
       <a {...props} target="_blank" rel="noopener noreferrer" />
     ),
@@ -25,9 +53,20 @@ const Markdown = ({value, onChange}: Props) => {
     input: ({node, ...props}) =>
       props.type === 'checkbox' ? null : <input {...props} />,
     li: ({node, ...props}) => (
-      <ListItem node={node} onChangeCheckbox={onChangeCheckbox} {...props} />
+      <ListItem
+        data-source-line={node?.position?.start?.line}
+        node={node}
+        onChangeCheckbox={onChangeCheckbox}
+        {...props}
+      />
     ),
-    pre: CodeBlock,
+    pre: ({node, ...props}) => (
+      <CodeBlock
+        data-source-line={node?.position?.start?.line}
+        node={node}
+        {...props}
+      />
+    ),
   };
 
   return (
