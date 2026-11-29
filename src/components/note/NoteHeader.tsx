@@ -116,7 +116,7 @@ const NoteHeader = ({
       </div>
 
       <button
-        className="absolute right-4 bottom-4 w-20 cursor-pointer border border-dashed border-danger bg-transparent px-1 py-px text-danger opacity-70 hover:border-solid hover:bg-danger hover:text-danger-hover-text"
+        className="absolute right-4 bottom-4 w-20 cursor-pointer rounded-sm border border-dashed border-danger bg-transparent px-1 py-px text-danger opacity-70 hover:border-solid hover:bg-danger hover:text-danger-hover-text"
         onClick={() => onDeleteWithConfirmation()}
       >
         Delete

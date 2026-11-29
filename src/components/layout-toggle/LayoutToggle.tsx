@@ -30,7 +30,7 @@ const LayoutToggle = ({options, onChangeLayout, selectedLayout}: Props) => {
       {options.map((option, index) => {
         const isSelected = option === selectedLayout;
         const styles = classNames(
-          'flex flex-1 cursor-pointer items-center justify-center hover:bg-toggle-selected hover:text-toggle-selected-text',
+          'flex flex-1 cursor-pointer items-center justify-center first:rounded-l-sm last:rounded-r-sm hover:bg-toggle-selected hover:text-toggle-selected-text',
           isSelected
             ? 'bg-toggle-selected text-toggle-selected-text'
             : 'bg-toggle text-toggle-text'
