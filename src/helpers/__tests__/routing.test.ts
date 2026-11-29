@@ -1,4 +1,8 @@
-import {LAYOUT_EDIT, LAYOUT_MARKDOWN, LAYOUT_SPLIT} from '../../constants/layout';
+import {
+  LAYOUT_EDIT,
+  LAYOUT_MARKDOWN,
+  LAYOUT_SPLIT,
+} from '../../constants/layout';
 import {buildUrl, parseRoute} from '../routing';
 
 describe('parseRoute', () => {

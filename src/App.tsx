@@ -62,7 +62,7 @@ function App() {
   const selectedNote: NoteDraft | null | undefined = route.isNew
     ? EMPTY_NOTE_DRAFT
     : route.noteId
-      ? allNotes.find(note => note.id === route.noteId) ?? null
+      ? (allNotes.find(note => note.id === route.noteId) ?? null)
       : null;
 
   const downloadNotesUrl =

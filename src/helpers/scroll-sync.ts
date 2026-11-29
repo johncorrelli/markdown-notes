@@ -122,7 +122,8 @@ export const measureEditorLineOffsets = (
 
   const uniqueSorted = [...new Set(targetLines)].sort((a, b) => a - b);
   const style = window.getComputedStyle(textarea);
-  const lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.4 || 20;
+  const lineHeight =
+    parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.4 || 20;
 
   if (textarea.clientWidth <= 0) {
     for (const line of uniqueSorted) {
@@ -151,7 +152,9 @@ export const measureEditorLineOffsets = (
     const lineIndex = Math.min(Math.max(targetLine - 1, 0), lines.length);
     if (lineIndex > cursor) {
       mirror.appendChild(
-        document.createTextNode(`${lines.slice(cursor, lineIndex).join('\n')}\n`)
+        document.createTextNode(
+          `${lines.slice(cursor, lineIndex).join('\n')}\n`
+        )
       );
       cursor = lineIndex;
     }
@@ -165,9 +168,14 @@ export const measureEditorLineOffsets = (
   document.body.appendChild(mirror);
   const mirrorTop = mirror.getBoundingClientRect().top;
 
-  for (const marker of mirror.querySelectorAll<HTMLElement>('span[data-line]')) {
+  for (const marker of mirror.querySelectorAll<HTMLElement>(
+    'span[data-line]'
+  )) {
     const line = Number(marker.dataset.line);
-    offsets.set(line, Math.max(0, marker.getBoundingClientRect().top - mirrorTop));
+    offsets.set(
+      line,
+      Math.max(0, marker.getBoundingClientRect().top - mirrorTop)
+    );
   }
 
   mirror.remove();

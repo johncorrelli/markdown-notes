@@ -105,7 +105,12 @@ export const useSplitScrollSync = ({enabled, value}: Options) => {
   const onEditorScroll = useCallback(() => {
     const editor = editorRef.current;
     const preview = previewRef.current;
-    if (!enabled || !editor || !preview || syncingFromRef.current === 'preview') {
+    if (
+      !enabled ||
+      !editor ||
+      !preview ||
+      syncingFromRef.current === 'preview'
+    ) {
       return;
     }
 
@@ -121,7 +126,12 @@ export const useSplitScrollSync = ({enabled, value}: Options) => {
   const onPreviewScroll = useCallback(() => {
     const editor = editorRef.current;
     const preview = previewRef.current;
-    if (!enabled || !editor || !preview || syncingFromRef.current === 'editor') {
+    if (
+      !enabled ||
+      !editor ||
+      !preview ||
+      syncingFromRef.current === 'editor'
+    ) {
       return;
     }
 

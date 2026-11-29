@@ -35,7 +35,9 @@ it('routes /new and syncs ?category, ?search, and ?view query params', () => {
   );
 
   fireEvent.click(screen.getByTitle('edit'));
-  expect(window.location.search).toBe('?category=Work&search=roadmap&view=edit');
+  expect(window.location.search).toBe(
+    '?category=Work&search=roadmap&view=edit'
+  );
 });
 
 it('navigates to /new when clicking Create Note', () => {
