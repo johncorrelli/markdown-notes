@@ -1,0 +1,3 @@
+# Serve the app for every path (note URLs, /new) so links and refreshes
+# work. Existing files, like the built assets, are still served as-is.
+/*  /index.html  200
