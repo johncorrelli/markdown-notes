@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import {EMPTY_CATEGORY_NAME} from '../../constants/categories';
 import type {Note} from '../../types';
 
 type Props = {
@@ -24,7 +25,9 @@ const NotePreview = ({note, onClick, isSelected}: Props) => {
       onClick={() => onClick(note.id)}
     >
       <div className="font-bold">{note.title}</div>
-      <div className="text-xs font-light">{note.category}</div>
+      <div className="text-xs font-light">
+        {note.category || EMPTY_CATEGORY_NAME}
+      </div>
     </div>
   );
 };

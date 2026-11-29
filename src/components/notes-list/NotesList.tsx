@@ -1,4 +1,3 @@
-import type {FuseOptionKey} from 'fuse.js';
 import classNames from 'classnames';
 import CategorySelector from '../category-selector/CategorySelector';
 import NoteCategory from './NoteCategory';
@@ -24,11 +23,6 @@ type Props = {
   selectedNoteId: string | null | undefined;
 };
 
-const searchKeys: FuseOptionKey<Note>[] = [
-  {name: 'title', weight: 0.7},
-  {name: 'value', weight: 0.3},
-];
-
 const NotesList = ({
   downloadNotesUrl,
   isOpen,
@@ -43,12 +37,7 @@ const NotesList = ({
   selectedCategory,
   selectedNoteId,
 }: Props) => {
-  const filteredNotes = displayNotes(
-    notes,
-    selectedCategory,
-    searchString,
-    searchKeys
-  );
+  const filteredNotes = displayNotes(notes, selectedCategory, searchString);
 
   const filteredNoteCategories = getNoteCategories(filteredNotes);
 

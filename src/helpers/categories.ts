@@ -42,5 +42,7 @@ export const getNotesByCategory = (
     return notes;
   }
 
-  return notes.filter(note => note.category === selectedCategory);
+  return notes.filter(
+    note => (note.category || EMPTY_CATEGORY_NAME) === selectedCategory
+  );
 };

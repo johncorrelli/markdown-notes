@@ -48,5 +48,13 @@ describe('categories.ts', () => {
 
       expect(getNotesByCategory(notes, 'b')).toStrictEqual([notes[1]]);
     });
+
+    it('should count notes without a category as uncategorized', () => {
+      const notes = [note('1', null), note('2', 'b')];
+
+      expect(getNotesByCategory(notes, EMPTY_CATEGORY_NAME)).toStrictEqual([
+        notes[0],
+      ]);
+    });
   });
 });
