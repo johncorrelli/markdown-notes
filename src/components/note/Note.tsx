@@ -42,6 +42,16 @@ const Note = ({
 
   const showEdit = layout === LAYOUT_EDIT || layout === LAYOUT_SPLIT;
   const showMarkdown = layout === LAYOUT_MARKDOWN || layout === LAYOUT_SPLIT;
+
+  // Both panes stay mounted so switching layouts can animate their widths: a
+  // shown pane grows into its share of the row, a hidden one shrinks to
+  // nothing and then turns invisible (which also takes it out of the tab
+  // order).
+  const paneClassName = (isShown: boolean) =>
+    classNames(
+      'min-w-0 basis-0 overflow-auto transition-all duration-300 ease-in-out motion-reduce:transition-none',
+      isShown ? 'grow' : 'invisible grow-0'
+    );
   const {
     editorRef,
     onCursorChange,
@@ -90,45 +100,42 @@ const Note = ({
         title={note.title}
       />
 
-      <div className="flex flex-1 flex-row items-stretch justify-evenly overflow-hidden">
-        {showEdit && (
-          <div className="flex flex-1 flex-col overflow-auto bg-editor p-0">
-            <Input
-              className="scrollbar-editor m-0 h-full w-full resize-none border-none bg-editor p-7 font-mono text-text focus:outline-none"
-              keyListeners={[
-                'enter',
-                'meta+b',
-                'meta+i',
-                'meta+s',
-                'shift+tab',
-                'tab',
-              ]}
-              name="value"
-              onChange={value => setValue(value)}
-              onCursorChange={onCursorChange}
-              onSave={value => onSaveNote(value)}
-              onScroll={onEditorScroll}
-              tagName="textarea"
-              textareaRef={editorRef}
-              value={value}
-            />
-          </div>
-        )}
+      <div className="flex flex-1 overflow-hidden">
+        <div className={classNames(paneClassName(showEdit), 'flex bg-editor')}>
+          <Input
+            className="scrollbar-editor m-0 h-full w-full resize-none border-none bg-editor p-7 font-mono text-text focus:outline-none"
+            keyListeners={[
+              'enter',
+              'meta+b',
+              'meta+i',
+              'meta+s',
+              'shift+tab',
+              'tab',
+            ]}
+            name="value"
+            onChange={value => setValue(value)}
+            onCursorChange={onCursorChange}
+            onSave={value => onSaveNote(value)}
+            onScroll={onEditorScroll}
+            tagName="textarea"
+            textareaRef={editorRef}
+            value={value}
+          />
+        </div>
 
-        {showMarkdown && (
-          <div
-            className={classNames(
-              'scrollbar-default flex-1 overflow-auto bg-preview',
-              showEdit && 'border-l border-divider'
-            )}
-            onScroll={onPreviewScroll}
-            ref={previewRef}
-          >
-            <div className="p-7">
-              <Markdown value={value} onChange={onSaveNote} />
-            </div>
+        <div
+          className={classNames(
+            paneClassName(showMarkdown),
+            'scrollbar-default bg-preview',
+            showEdit && showMarkdown && 'border-l border-divider'
+          )}
+          onScroll={onPreviewScroll}
+          ref={previewRef}
+        >
+          <div className="p-7">
+            <Markdown value={value} onChange={onSaveNote} />
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
