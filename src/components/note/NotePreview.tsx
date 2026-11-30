@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import {EMPTY_CATEGORY_NAME} from '../../constants/categories';
 import type {Note} from '../../types';
 
 type Props = {
@@ -12,15 +13,21 @@ const NotePreview = ({note, onClick, isSelected}: Props) => {
     return null;
   }
 
-  const noteClass = classNames({
-    'note-preview': true,
-    selected: isSelected,
-  });
-
   return (
-    <div className={noteClass} id={note.id} onClick={() => onClick(note.id)}>
-      <div className="note-title">{note.title}</div>
-      <div className="note-category">{note.category}</div>
+    <div
+      className={classNames(
+        'cursor-pointer p-4 hover:bg-note-selected hover:text-note-selected-text',
+        isSelected
+          ? 'bg-note-selected text-note-selected-text'
+          : 'odd:bg-note-stripe'
+      )}
+      id={note.id}
+      onClick={() => onClick(note.id)}
+    >
+      <div className="font-bold">{note.title}</div>
+      <div className="text-xs font-light">
+        {note.category || EMPTY_CATEGORY_NAME}
+      </div>
     </div>
   );
 };

@@ -18,10 +18,10 @@ describe('getSavedTheme', () => {
   });
 
   it('returns the saved theme', () => {
-    saveTheme('teamgantt');
+    saveTheme('nord');
 
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('teamgantt');
-    expect(getSavedTheme()).toBe('teamgantt');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('nord');
+    expect(getSavedTheme()).toBe('nord');
   });
 
   it('ignores a saved theme that no longer exists', () => {
@@ -44,8 +44,8 @@ describe('isTheme', () => {
 
 describe('applyTheme', () => {
   it('sets data-theme on the html element', () => {
-    applyTheme('teamgantt');
+    applyTheme('new-well');
 
-    expect(document.documentElement.dataset.theme).toBe('teamgantt');
+    expect(document.documentElement.dataset.theme).toBe('new-well');
   });
 });

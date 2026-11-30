@@ -1,7 +1,8 @@
 import {useState} from 'react';
 import {Dropbox, DropboxAuth} from 'dropbox';
+import dropboxIcon from '../../assets/dropbox.svg';
+import loadingIcon from '../../assets/loading.svg';
 import type {Note} from '../../types';
-import './dropbox-backup.scss';
 
 const DROPBOX_CLIENT_ID = 'tc24qpb201s456w';
 
@@ -65,13 +66,22 @@ const DropboxBackup = ({notes}: Props) => {
       });
   };
 
+  const icon = isLoading ? loadingIcon : dropboxIcon;
+
   return (
     <button
-      className="dropbox-backup secondary-button"
+      className="secondary-button"
       onClick={backup}
       title="Backup to Dropbox"
     >
-      <span className={`dropbox-logo ${isLoading ? 'loading' : ''}`} />
+      <span
+        aria-hidden="true"
+        className="-mb-2 inline-block size-5 bg-secondary-btn-icon mask-center mask-no-repeat"
+        style={{
+          WebkitMaskImage: `url("${icon}")`,
+          maskImage: `url("${icon}")`,
+        }}
+      />
     </button>
   );
 };

@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+@import 'github-markdown-css/github-markdown-light.css' layer(components);
+@import './themes.css';
+@import './markdown.css';
+
+@theme inline {
+  --font-sans: var(--font-family);
+  --font-mono: var(--code-font-family);
+
+  --color-text: var(--text-color);
+  --color-divider: var(--divider-color);
+
+  --color-btn: var(--button-background);
+  --color-btn-hover: var(--button-hover-background);
+  --color-btn-text: var(--button-text-color);
+
+  --color-secondary-btn: var(--secondary-button-background);
+  --color-secondary-btn-hover: var(--secondary-button-hover-background);
+  --color-secondary-btn-text: var(--secondary-button-text-color);
+  --color-secondary-btn-icon: var(--secondary-button-icon-color);
+
+  --color-danger: var(--delete-color);
+  --color-danger-hover-text: var(--delete-hover-text-color);
+
+  --color-sidebar: var(--sidebar-background);
+  --color-category-heading: var(--category-heading-background);
+  --color-category-heading-text: var(--category-heading-text-color);
+  --color-note-stripe: var(--note-stripe-background);
+  --color-note-selected: var(--selected-note-background);
+  --color-note-selected-text: var(--selected-note-text-color);
+
+  --color-header: var(--header-background);
+  --color-toggle: var(--toggle-background);
+  --color-toggle-text: var(--toggle-text-color);
+  --color-toggle-selected: var(--toggle-selected-background);
+  --color-toggle-selected-text: var(--toggle-selected-text-color);
+
+  --color-editor: var(--editor-background);
+  --color-preview: var(--preview-background);
+
+  --color-checkbox: var(--checkbox-background);
+  --color-checkbox-border: var(--checkbox-border-color);
+  --color-checkbox-check: var(--checkbox-check-color);
+
+  --color-import-bg: var(--import-instructions-background);
+  --color-import-text: var(--import-instructions-text-color);
+}
+
+@layer base {
+  body {
+    @apply bg-sidebar font-sans text-sm text-text;
+    /* Preflight sets 1.5; the app's layout was built on the browser default. */
+    line-height: normal;
+  }
+}
+
+/* Sidebar and import buttons. */
+@utility secondary-button {
+  @apply m-1 cursor-pointer rounded-sm border-none bg-secondary-btn px-4 py-2 text-secondary-btn-text no-underline outline-none hover:bg-secondary-btn-hover;
+}
+
+.scrollbar-default::-webkit-scrollbar,
+.scrollbar-sidebar::-webkit-scrollbar,
+.scrollbar-editor::-webkit-scrollbar {
+  border-radius: 1em;
+  height: 8px;
+  width: 8px;
+}
+
+.scrollbar-default::-webkit-scrollbar {
+  background: var(--scrollbar-track-color);
+}
+.scrollbar-default::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-color);
+  border-radius: 1em;
+}
+
+.scrollbar-sidebar::-webkit-scrollbar {
+  background: var(--sidebar-scrollbar-track-color);
+}
+.scrollbar-sidebar::-webkit-scrollbar-thumb {
+  background: var(--sidebar-scrollbar-thumb-color);
+  border-radius: 1em;
+}
+
+.scrollbar-editor::-webkit-scrollbar {
+  background: var(--editor-scrollbar-track-color);
+}
+.scrollbar-editor::-webkit-scrollbar-thumb {
+  background: var(--editor-scrollbar-thumb-color);
+  border-radius: 1em;
+}

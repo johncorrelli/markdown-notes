@@ -1,0 +1,125 @@
+/*
+ * Rendered notes use github-markdown-css (imported into the components layer
+ * in app.css), colored with the theme.
+ */
+
+@layer base {
+  /* Text in a note uses the theme font at the app's size; github-markdown-css
+     still sets headings, code, and the like. */
+  .markdown-body * {
+    font-family: var(--font-family);
+    font-size: 14px;
+  }
+}
+
+@layer components {
+  /* Tailwind's preflight strips list markers and makes images blocks; put
+     back what github-markdown-css expects from the browser defaults. */
+  .markdown-body ul {
+    list-style-type: disc;
+  }
+
+  .markdown-body ul ul {
+    list-style-type: circle;
+  }
+
+  .markdown-body ol {
+    list-style-type: decimal;
+  }
+
+  .markdown-body img,
+  .markdown-body video {
+    display: inline;
+    vertical-align: baseline;
+  }
+
+  /* Prefixed with `body` so these win over the library's
+     `.markdown-body ...` rules. */
+  body .markdown-body {
+    /* The library paints a white background; let the preview's show through. */
+    background-color: transparent;
+    color: var(--markdown-text-color);
+  }
+
+  body .markdown-body a {
+    color: var(--markdown-link-color);
+  }
+
+  body .markdown-body h1,
+  body .markdown-body h2 {
+    border-bottom-color: var(--markdown-muted-border-color);
+  }
+
+  body .markdown-body h6 {
+    color: var(--markdown-muted-text-color);
+  }
+
+  body .markdown-body hr {
+    background-color: var(--markdown-border-color);
+    border-bottom-color: var(--markdown-muted-border-color);
+  }
+
+  body .markdown-body blockquote {
+    border-left-color: var(--markdown-border-color);
+    color: var(--markdown-muted-text-color);
+  }
+
+  body .markdown-body code,
+  body .markdown-body tt {
+    background-color: var(--markdown-code-background);
+  }
+
+  body .markdown-body pre,
+  body .markdown-body .highlight pre {
+    background-color: var(--markdown-code-block-background);
+    color: var(--markdown-text-color);
+  }
+
+  body .markdown-body pre code,
+  body .markdown-body pre tt {
+    background-color: transparent;
+  }
+
+  body .markdown-body table th,
+  body .markdown-body table td {
+    border-color: var(--markdown-border-color);
+  }
+
+  body .markdown-body table tr {
+    background-color: var(--markdown-table-row-background);
+    border-top-color: var(--markdown-muted-border-color);
+  }
+
+  body .markdown-body table tr:nth-child(2n) {
+    background-color: var(--markdown-table-alt-row-background);
+  }
+
+  body .markdown-body .footnotes {
+    border-top-color: var(--markdown-border-color);
+    color: var(--markdown-muted-text-color);
+  }
+
+  body .markdown-body .footnotes li:target {
+    color: var(--markdown-text-color);
+  }
+
+  body .markdown-body .footnotes li:target::before {
+    border-color: var(--markdown-link-color);
+  }
+
+  /* Code uses the theme's code font, like the editor, including the spans
+     highlight.js wraps tokens in. */
+  body .markdown-body code,
+  body .markdown-body kbd,
+  body .markdown-body pre,
+  body .markdown-body samp {
+    font-family: var(--code-font-family);
+  }
+
+  body .markdown-body code *,
+  body .markdown-body kbd *,
+  body .markdown-body pre *,
+  body .markdown-body samp * {
+    font-family: inherit;
+  }
+}

@@ -1,29 +1,38 @@
-import {useRef, type KeyboardEvent} from 'react';
+import {useRef, type KeyboardEvent, type RefObject} from 'react';
 import {handleKeyDown} from '../../../helpers/keyboard-events/keyboard-events';
 
 type Props = {
+  className?: string;
   keyListeners: string[];
   name: string;
   onChange: (value: string) => void;
+  onCursorChange?: () => void;
   onSave: (value: string) => void;
+  onScroll?: () => void;
   placeholderText?: string;
   tagName?: 'input' | 'textarea';
+  textareaRef?: RefObject<HTMLTextAreaElement | null>;
   value: string | null | undefined;
 };
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
 const Input = ({
+  className,
   keyListeners,
   name,
   onChange,
+  onCursorChange,
   onSave,
+  onScroll,
   placeholderText,
   tagName,
+  textareaRef,
   value,
 }: Props) => {
   const inputRef = useRef<HTMLInputElement>(null);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const internalTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const activeTextareaRef = textareaRef ?? internalTextareaRef;
 
   const onKeyDown = (event: KeyboardEvent<Field>) => {
     const {newValue, selectionPosition, isHandled} = handleKeyDown(
@@ -36,7 +45,7 @@ const Input = ({
       },
       keyListeners
     );
-    const element = inputRef.current ?? textareaRef.current;
+    const element = inputRef.current ?? activeTextareaRef.current;
 
     onChange(newValue);
 
@@ -49,6 +58,7 @@ const Input = ({
   };
 
   const fieldProps = {
+    className,
     name,
     onBlur: (e: {target: Field}) => onSave(e.target.value),
     onChange: (e: {target: Field}) => onChange(e.target.value),
@@ -58,7 +68,13 @@ const Input = ({
   };
 
   return tagName === 'textarea' ? (
-    <textarea ref={textareaRef} {...fieldProps} />
+    <textarea
+      ref={activeTextareaRef}
+      onClick={onCursorChange}
+      onKeyUp={onCursorChange}
+      onScroll={onScroll}
+      {...fieldProps}
+    />
   ) : (
     <input ref={inputRef} {...fieldProps} />
   );

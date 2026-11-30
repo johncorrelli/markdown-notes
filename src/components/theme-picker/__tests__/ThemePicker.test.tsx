@@ -8,38 +8,38 @@ afterEach(() => {
   delete document.documentElement.dataset.theme;
 });
 
-it('shows a pill for every theme', () => {
+it('shows a swatch option for every theme', () => {
   render(<ThemePicker />);
 
   const group = screen.getByRole('radiogroup', {name: 'Theme'});
-  const pills = group.querySelectorAll('.theme-picker__pill');
+  const options = group.querySelectorAll('.theme-picker__option');
 
-  expect([...pills].map(pill => pill.textContent)).toEqual(
+  expect([...options].map(option => option.textContent)).toEqual(
     THEMES.map(theme => theme.name)
   );
 });
 
 it('selects the saved theme', () => {
-  saveTheme('teamgantt');
+  saveTheme('nord');
   render(<ThemePicker />);
 
-  expect(screen.getByRole('radio', {name: 'TeamGantt'})).toHaveProperty(
+  expect(screen.getByRole('radio', {name: 'Nord'})).toHaveProperty(
     'checked',
     true
   );
-  expect(screen.getByText('TeamGantt').className).toContain(
-    'theme-picker__pill--selected'
-  );
+  expect(
+    screen.getByText('Nord').closest('.theme-picker__option')?.className
+  ).toContain('theme-picker__option--selected');
 });
 
 it('applies and remembers the picked theme', () => {
   render(<ThemePicker />);
 
-  fireEvent.click(screen.getByRole('radio', {name: 'TeamGantt'}));
+  fireEvent.click(screen.getByRole('radio', {name: 'Nord'}));
 
-  expect(document.documentElement.dataset.theme).toBe('teamgantt');
-  expect(getSavedTheme()).toBe('teamgantt');
-  expect(screen.getByRole('radio', {name: 'TeamGantt'})).toHaveProperty(
+  expect(document.documentElement.dataset.theme).toBe('nord');
+  expect(getSavedTheme()).toBe('nord');
+  expect(screen.getByRole('radio', {name: 'Nord'})).toHaveProperty(
     'checked',
     true
   );

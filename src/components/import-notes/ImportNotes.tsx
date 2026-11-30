@@ -1,9 +1,7 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {EMPTY_CATEGORY_NAME} from '../../constants/categories';
 import Markdown from '../shared/markdown/Markdown';
 import type {NoteDraft} from '../../types';
-
-import './import-notes.scss';
 
 type Props = {
   onNotImportingNotes: () => void;
@@ -28,6 +26,17 @@ const importNoteShape = `\`\`\`json
 
 const ImportNotes = ({onNotImportingNotes, onSaveNote}: Props) => {
   const [newNotes, setNewNotes] = useState('');
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onNotImportingNotes();
+      }
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [onNotImportingNotes]);
 
   const saveNewNote = () => {
     const errorMessage =
@@ -61,25 +70,28 @@ const ImportNotes = ({onNotImportingNotes, onSaveNote}: Props) => {
 
   const renderInstructions = () => {
     return (
-      <div className="instructions">
-        <h1>Import Notes</h1>
-        <p>
+      <div className="scrollbar-default min-w-75 flex-1 overflow-y-auto bg-import-bg p-6 text-import-text">
+        <h1 className="mb-4 font-bold">Import Notes</h1>
+        <p className="my-4">
           Importing notes is simple. Just enter a JSON array like the sample
           below...
         </p>
 
         <Markdown value={importNoteShape} />
 
-        <p>
+        <p className="my-4">
           You can paste your json array in the white space to the right. Each
           note imported will be imported as new note and assigned a new id.
         </p>
 
-        <button className="secondary-button full" onClick={saveNewNote}>
+        <button className="secondary-button w-full" onClick={saveNewNote}>
           Import Notes
         </button>
 
-        <button className="secondary-button full" onClick={onNotImportingNotes}>
+        <button
+          className="secondary-button w-full"
+          onClick={onNotImportingNotes}
+        >
           Close
         </button>
       </div>
@@ -87,12 +99,23 @@ const ImportNotes = ({onNotImportingNotes, onSaveNote}: Props) => {
   };
 
   return (
-    <div className="import-notes">
-      {renderInstructions()}
-      <textarea
-        className="import"
-        onChange={e => setNewNotes(e.target.value)}
-      />
+    <div
+      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
+      // mousedown, not click: a text selection dragged out of the textarea
+      // ends with a click on the backdrop.
+      onMouseDown={e => {
+        if (e.target === e.currentTarget) {
+          onNotImportingNotes();
+        }
+      }}
+    >
+      <div className="absolute inset-1/10 flex">
+        {renderInstructions()}
+        <textarea
+          className="scrollbar-default flex-2 overflow-y-auto bg-white p-5 font-mono text-neutral-800 outline-none"
+          onChange={e => setNewNotes(e.target.value)}
+        />
+      </div>
     </div>
   );
 };
